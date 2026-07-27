@@ -1,8 +1,8 @@
 # Controllable Progress
 
-Experiment code and analysis pipeline accompanying a manuscript currently under
-peer review. Author and citation details are withheld during anonymous review
-and will be added once the manuscript is published.
+Experiment code and analysis pipeline for the paper "Controllable Progress as an
+Intrinsic Value Signal in Cognitive Control" by Machado Sanchez, S.,
+de Gardelle, V., Blain, B.
 
 
 ## Repository layout
@@ -65,7 +65,7 @@ The data in `analysis/data/` has been **de-identified for publication**:
 
 ## License
 
-Copyright (c) 2026 The Authors.
+Copyright (c) 2026 S. Machado Sanchez, V. de Gardelle, B. Blain.
 
 - **Code** (`task/`, `analysis/*.py`) — [MIT License](https://opensource.org/licenses/MIT).
 - **Data and stimuli** (`analysis/data/`, `task/shapes/`, `task/img/`, `task/icons/`) —
