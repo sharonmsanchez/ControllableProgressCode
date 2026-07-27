@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Intrinsic reward - Paris 1 Pantheon-Sorbonne</title>
+
+  <!-- add jatos database-->
+  <script src="jatos.js"></script> 
+
+  <!-- add JsPsych plugins -->
+  <link href="jspsych-6.3.1/css/jspsych.css" rel="stylesheet" type="text/css"></link>
+  <script src="jspsych-6.3.1/jspsych.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-preload.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-instructions.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-keyboard-response.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image.js"></script> <!-- modified plugin!-->
+  <script src="jspsych-6.3.1/plugins/jspsych-html-single-button-response.js"></script> <!-- modified plugin!-->
+  <script src="jspsych-6.3.1/plugins/jspsych-image-keyboard-response.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-image-button-response.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-survey-html-form.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-slider-response.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-survey-multi-choice.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-img-multi-choice.js"></script> <!-- modified plugin!-->
+  <script src="jspsych-6.3.1/plugins/jspsych-img-multi-choice-4options.js"></script> <!-- modified plugin!-->
+  <script src="jspsych-6.3.1/plugins/jspsych-img-multi-choice-4.js"></script> <!-- modified plugin!-->
+  <script src="jspsych-6.3.1/plugins/jspsych-survey-likert.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-external-html.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-call-function.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-fullscreen.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-evan-quiz.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-image-button-response.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-single.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-forced.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-4x4.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-4x4-noResp.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-4x4-NEW.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-forced-4x4.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-forced-4x4-noResp.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-forced-4x4-NEW.js"></script>
+
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-8x8-noResp.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-8x8.js"></script>
+
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-forced-8x8.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-forced-8x8-target.js"></script>
+
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-6x4-NEW.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-forced-6x4-noResp.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-button-response-image-forced-6x4-NEW.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-survey-text.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-survey-likert2.js"></script>
+  <script src="jspsych-6.3.1/plugins/jspsych-html-slider-response-value.js"></script>
+  <script src="jspsych-6.3.1/plugins/plugin-survey-multi-choice-bastien.js"></script>
+
+  <!-- LOAD EXPERIMENT JS SCRIPTS-->
+  <!-- Experiment parameters and functions -->
+  <script src="shapes/figure_data.js"></script>
+  <script src="stimuli.js"></script> 
+  <script src="designMatrix-64.js"></script>
+
+  <!-- Experiment onboarding and instructions -->
+  <script src="Questionnaires.js"></script>
+  <script src="startProcedure.js"></script>
+
+  <!-- Tasks and data -->
+  <script src="dimensionRemap.js"></script>
+  <script src="task-64.js"></script>
+  <script src="training.js"></script>
+  <script src="bangs.js"></script>
+  <script src="expOrder.js"></script>
+  <script src="dataExport.js"></script>
+  <script src="postTaskQues.js"></script>
+  
+  <!-- CSS and Web links/files-->
+  <link href="style.css" rel="stylesheet" type="text/css"></link>
+  <link rel="stylesheet" href="jspsych-6.3.1/css/jspsych.css" type="text/css"></link>
+  
+</head>
+
+<body onselectstart="return false">
+</body>
+
+<script>
+
+	function submitFunction(final_payoff,final_results) {
+		if (final_results === undefined) final_results = jsPsych.data.get().json();
+		jatos.submitResultData(final_results, function () {
+			if(jatos.urlQueryParameters.label===undefined) {jatos.endStudy()}
+			if(jatos.urlQueryParameters.label!==undefined) {
+				// console.log(jatos.urlQueryParameters.label,final_payoff)
+				// alert(final_payoff+", "+final_gain)
+				let sitestart='REDACTED_REDIRECT_SERVER_URL'; // e.g. institution redirect/tracking server
+				let sitefolder='REDACTED_STUDY_FOLDER';
+				let key='REDACTED_API_KEY';
+				let redirect_link=sitestart+'/expe/'+sitefolder+'/connect.php?name='+jatos.urlQueryParameters.label+'&status=setvarsgetlinkcode&Finished=1&key='+key+'&gainEUR='+final_payoff;
+				jatos.endStudyAndRedirect(redirect_link, true, "Label "+jatos.urlQueryParameters.label+ ", gain "+final_payoff);
+			}
+		}, function () {
+			console.log('an error occured, please check your connection, trying again in 1 second...');
+			setTimeout(submitFunction,1000,final_payoff,final_results);
+			document.write("<h4>Erreur d'envoi des données. Veuillez verifier votre connexion à l'Internet. Nouvelle tentative dans une seconde...</h4>");
+		});
+	}
+  // ************************************************************
+  // ********** INITIALISATION ***********************************
+  // ************************************************************
+
+
+jatos.onLoad(function(){
+
+  // console.log(figData)
+
+  var timeline = [];
+
+  // preload stimuli
+  var preload = {
+    type: 'preload',
+    images: stimuli.flat(),
+    max_load_time: 120000, // 2 minute
+    message: 'Please wait while the experiment loads'
+}
+  
+  var preload_2 = {
+    type: 'preload',
+    images: imgTrajectories.flat(),
+    max_load_time: 120000, // 2 minute
+    message: 'Please wait while the experiment loads'
+}
+
+
+  // ===================================
+  //  FULL EXPERIMENT TIMELINE
+  // =================================
+  // // ONBOARDING
+  timeline.push(preload)
+  timeline.push(preload_2)
+  timeline.push.apply(timeline, start_procedure);
+
+  // //TRAINING
+  timeline.push(experimentInstructions);
+  timeline.push(experimentQuestions);
+
+  if (doTraining){
+    timeline.push(experimentTraining)
+  }
+  
+  // // Always start with HA
+  timeline.push(instMain)
+  timeline.push(instTaskInfoLearning);
+  timeline.push(rlInfoTaskwInst);
+  // timeline.push(approachPreference)
+  timeline.push(instTaskInfoLearning_LA);
+  timeline.push(rlInfoTaskwInst_LA);
+  //// timeline.push(approachPreference)
+
+  // end procedure
+  timeline.push(taskDoneScreen);
+  timeline.push(participantFeedback);
+  timeline.push(questionnaires_order);
+  timeline.push(taskDoneSaving);
+  
+  
+
+  
+
+    /* start the experiment */
+    jsPsych.init({
+      timeline: timeline,
+      use_webaudio: false,
+      show_progress_bar: false,
+      on_finish: function() {
+        // similar behavior as an HTTP redirect
+        console.log("The experiment is over.")
+        // jsPsych.data.displayData('json');
+
+        //ADD TO EXPERIMENT
+        submitFunction(Number(payout)+Number(finalBonus),resultJson); //jatos.endStudy(resultJson); // jatos.endStudy(jsPsych.data.get().json());
+        // jatos.endStudyAndRedirect("https://app.prolific.com/submissions/complete?cc=REDACTED_COMPLETION_CODE",resultJson);
+
+        
+      },
+    });
+
+}); // jatos
+
+
+</script>
+</html>

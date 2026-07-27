@@ -1,0 +1,88 @@
+jsPsych.plugins['html-button-response-image-single'] = (function() {
+  var plugin = {};
+
+  plugin.info = {
+    name: 'html-button-response-image-single',
+    description: '',
+    parameters: {
+      stimulus: {
+        type: jsPsych.plugins.parameterType.HTML_STRING,
+        pretty_name: 'Stimulus',
+        default: undefined,
+        description: 'The HTML string to be displayed.'
+      },
+      choices: {
+        type: jsPsych.plugins.parameterType.STRING,
+        pretty_name: 'Choices',
+        default: [],
+        array: true,
+        description: 'The images to be displayed as buttons.'
+      },
+      button_html: {
+        type: jsPsych.plugins.parameterType.STRING,
+        pretty_name: 'Button HTML',
+        default: '<img src="%choice%" style="width: 100px; height: 100px; border: 2px solid black;">',
+        description: 'The HTML code defining the appearance of the button. Use "%choice%" to represent the image URL.'
+      }
+    }
+  };
+
+  plugin.trial = function(display_element, trial) {
+    var html = '<div id="jspsych-html-button-response-image-stimulus">' + trial.stimulus + '</div>';
+    html += '<div id="jspsych-html-button-response-image-btngroup">';
+
+    for (var i = 0; i < trial.choices.length; i++) {
+      var choice = trial.choices[i];
+      var choice_html = trial.button_html.replace('%choice%', choice);
+      html += '<div class="jspsych-html-button-response-image-button">';
+      html += choice_html;
+      html += '</div>';
+    }
+
+    html += '</div>';
+
+    display_element.innerHTML = html;
+
+    // start time
+    var start_time = performance.now();
+
+    var end_trial = function(choice) {
+      display_element.innerHTML = '';
+
+      choice = cleanOptionString(choice)
+
+      // measure rt
+      var end_time = performance.now();
+      var rt = end_time - start_time;
+      // var choice_position = null;
+      var option_order = trial.choices.map(cleanOptionString);
+
+      var question_data =  {
+          // "position": val,
+          // "choice": choice, // question.options[val-1]
+          choice: choice,
+          position: option_order.indexOf(choice), 
+        }
+
+        var trial_data = {
+          // choice: choice,
+          // choice_position: array.indexOf(choice), 
+          responses: question_data,
+          rt: rt,
+          option_order: option_order
+        };
+        
+        jsPsych.finishTrial(trial_data);
+    };
+
+    display_element.querySelectorAll('.jspsych-html-button-response-image-button').forEach(function(element) {
+      element.addEventListener('click', function(e) {
+        var choice = e.currentTarget.querySelector('img').src;
+        end_trial(choice);
+      });
+    });
+  };
+
+  return plugin;
+})();
+

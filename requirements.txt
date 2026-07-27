@@ -1,0 +1,16 @@
+# Python dependencies for the analysis pipeline in analysis/
+#
+# Developed and verified on Python 3.11.5 with:
+#   numpy 1.26.3 · pandas 2.1.4 · matplotlib 3.8.0
+#   seaborn 0.12.2 · scipy 1.11.4 · statsmodels 0.14.0
+#
+# Note the pandas lower bound: LP_dataWrangling.py passes include_groups= to
+# DataFrameGroupBy.apply(), which was added in pandas 2.2. LP_AnalysisPaper.py
+# itself runs fine on 2.1.
+
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+seaborn>=0.12
+scipy>=1.11
+statsmodels>=0.14
